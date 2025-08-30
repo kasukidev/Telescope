@@ -1,0 +1,127 @@
+plugins {
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+    id 'java'
+    id 'maven-publish'
+    id("com.google.protobuf") version "0.9.4"
+}
+
+group = 'cc.insidious.telescope'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    maven {
+        url = 'https://jitpack.io'
+    }
+
+    maven {
+        url = 'https://repo.aikar.co/content/groups/aikar/'
+    }
+
+    maven {
+        url = 'https://repo.codemc.io/repository/maven-public/'
+    }
+
+    maven {
+        url = 'https://maven.insidious.cc/repository/maven-mixed/'
+    }
+
+    mavenLocal()
+    mavenCentral()
+}
+
+apply plugin: 'com.github.johnrengelman.shadow'
+apply plugin: 'java'
+apply plugin: 'maven-publish'
+
+publishing {
+    publications {
+        shadow(MavenPublication) { publication ->
+            project.shadow.component(publication)
+        }
+    }
+}
+
+compileJava.options.encoding = 'UTF-8'
+
+compileJava {
+    options.encoding = 'UTF-8'
+    sourceCompatibility = 8
+    targetCompatibility = 8
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    systemProperty "file.encoding", "utf-8"
+}
+
+shadowJar {
+    archiveBaseName.set('Telescope-1.0-SNAPSHOT')
+    archiveClassifier.set('')
+    archiveVersion.set('')
+    relocate('com.cryptomorin', 'cc.insidious.telescope.internal.com.cryptomorin')
+    relocate('org.intellij', 'cc.insidious.telescope.internal.org.intellij')
+    relocate('org.apache', 'cc.insidious.telescope.internal.org.apache')
+    relocate('de.tr7zw.changeme.nbtapi', 'cc.insidious.telescope.internal.de.tr7zw.nbtapi')
+    relocate('com.zaxxer', 'cc.insidious.telescope.internal.com.zaxxer')
+    relocate('org.bson', 'cc.insidious.telescope.internal.org.bson')
+    relocate('com.mongodb', 'cc.insidious.telescope.internal.com.mongodb')
+    relocate('cc.insidious.fethmusmioma', 'cc.insidious.telescope.internal.cc.insidious.fethmusmioma')
+    relocate('cc.insidious.menu', 'cc.insidious.telescope.internal.cc.insidious.menu')
+    relocate('cc.insidious.config', 'cc.insidious.telescope.internal.cc.insidious.config')
+    relocate('com.codahale', 'cc.insidious.telescope.internal.com.codahale')
+    relocate('com.datastax', 'cc.insidious.telescope.internal.com.datastax')
+    relocate('com.fasterxml', 'cc.insidious.telescope.internal.com.fasterxml')
+    relocate('com.google', 'cc.insidious.telescope.internal.com.google')
+    relocate('com.kenai', 'cc.insidious.telescope.internal.com.kenai')
+    relocate('com.typesafe', 'cc.insidious.telescope.internal.com.typesafe')
+    relocate('de.tr7zw.annotations', 'cc.insidious.telescope.internal.de.tr7zw.annotations')
+    relocate('io.netty', 'cc.insidious.telescope.internal.io.netty')
+    relocate('jnr', 'cc.insidious.telescope.internal.jnr')
+    relocate('org.HdrHistogram', 'cc.insidious.telescope.internal.org.hdrhistogram')
+    relocate('org.jetbrains', 'cc.insidious.telescope.internal.org.jetbrains')
+    relocate('org.objectweb', 'cc.insidious.telescope.internal.org.objectweb')
+    relocate('org.reactivestreams', 'cc.insidious.telescope.internal.org.reactivestreams')
+    relocate('org.slf4j', 'cc.insidious.telescope.internal.org.slf4j')
+    relocate('redis.clients', 'cc.insidious.telescope.internal.redis.clients')
+    relocate('com.github.benmanes', 'cc.insidious.telescope.internal.com.github.benmanes')
+}
+
+protobuf {
+    protoc {
+        artifact = 'com.google.protobuf:protoc:4.28.2'
+    }
+    generateProtoTasks {
+        all().configureEach { task ->
+            task.builtins {
+                java {
+
+                }
+            }
+        }
+    }
+}
+
+
+dependencies {
+    annotationProcessor('org.projectlombok:lombok:1.18.36')
+    compileOnly('org.projectlombok:lombok:1.18.36')
+    compileOnly('org.spigotmc:spigot-api:1.8-R0.1-SNAPSHOT')
+    implementation('org.mongodb:mongodb-driver-sync:5.5.1')
+    implementation('cc.insidious.fethmusmioma:FethmusMioma:1.0-SNAPSHOT')
+    implementation('cc.insidious.config:spigot:1.0-SNAPSHOT')
+    implementation('cc.insidious.menu:MenuAPI:1.0-SNAPSHOT')
+    implementation('com.github.cryptomorin:XSeries:13.2.0')
+    implementation('org.jetbrains:annotations:24.1.0')
+    implementation('org.apache.commons:commons-text:1.12.0')
+    implementation('org.apache.commons:commons-lang3:3.17.0')
+    implementation('de.tr7zw:item-nbt-api:2.15.0')
+    implementation('com.google.protobuf:protobuf-java:4.28.2')
+    implementation('org.xerial:sqlite-jdbc:3.47.0.0')
+    implementation('com.github.ben-manes.caffeine:caffeine:2.9.3')
+    implementation('com.google.guava:guava:33.4.8-jre')
+    implementation project(':API')
+    implementation project(':Utilities')
+}

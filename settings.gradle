@@ -1,0 +1,5 @@
+rootProject.name = 'Telescope'
+include 'API'
+include 'Core'
+include 'Utilities'
+

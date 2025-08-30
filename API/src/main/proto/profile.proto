@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package cc.insidious.telescope.api.profile;
+
+message Profile {
+  string uniqueId = 1;
+  int64 playtime = 2;
+}

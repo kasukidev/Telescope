@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package cc.insidious.telescope.utilities.cuboid;
+
+import "location.proto";
+
+message Cuboid {
+  cc.insidious.telescope.utilities.location.Location firstLocation = 1;
+  cc.insidious.telescope.utilities.location.Location secondLocation = 2;
+}
