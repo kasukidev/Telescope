@@ -67,7 +67,6 @@ shadowJar {
     relocate('de.tr7zw.changeme.nbtapi', 'cc.insidious.telescope.internal.de.tr7zw.nbtapi')
     relocate('com.zaxxer', 'cc.insidious.telescope.internal.com.zaxxer')
     relocate('org.bson', 'cc.insidious.telescope.internal.org.bson')
-    relocate('com.mongodb', 'cc.insidious.telescope.internal.com.mongodb')
     relocate('cc.insidious.fethmusmioma', 'cc.insidious.telescope.internal.cc.insidious.fethmusmioma')
     relocate('cc.insidious.menu', 'cc.insidious.telescope.internal.cc.insidious.menu')
     relocate('cc.insidious.config', 'cc.insidious.telescope.internal.cc.insidious.config')
@@ -108,8 +107,8 @@ protobuf {
 dependencies {
     annotationProcessor('org.projectlombok:lombok:1.18.36')
     compileOnly('org.projectlombok:lombok:1.18.36')
-    compileOnly('org.spigotmc:spigot-api:1.8-R0.1-SNAPSHOT')
-    implementation('org.mongodb:mongodb-driver-sync:5.5.1')
+    compileOnly("org.spigotmc:spigot-api:1.21.4-R0.1-SNAPSHOT")
+
     implementation('cc.insidious.fethmusmioma:FethmusMioma:1.0-SNAPSHOT')
     implementation('cc.insidious.config:spigot:1.0-SNAPSHOT')
     implementation('cc.insidious.menu:MenuAPI:1.0-SNAPSHOT')

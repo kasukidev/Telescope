@@ -12,9 +12,11 @@ import com.cryptomorin.xseries.XSound;
 import com.google.common.collect.Lists;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 public class CommandPlaytime {
@@ -40,17 +42,8 @@ public class CommandPlaytime {
             return;
         }
 
-        Bukkit.getScheduler().runTaskAsynchronously(instance, () -> {
-            OfflinePlayer offline = Bukkit.getOfflinePlayer(input);
-
-            if (offline == null || offline.getUniqueId() == null) {
-                player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &cNo player found named " + input));
-                player.playSound(player.getLocation(), XSound.BLOCK_LAVA_POP.parseSound(), 1, 1);
-                return;
-            }
-
-            Bukkit.getScheduler().runTask(instance, () -> sendPlaytime(player, offline, offline.getUniqueId()));
-        });
+        OfflinePlayer offline = Bukkit.getOfflinePlayer(input);
+        sendPlaytime(player, offline, offline.getUniqueId());
     }
 
     private void sendPlaytime(Player requester, OfflinePlayer target, UUID uuid) {
@@ -87,7 +80,7 @@ public class CommandPlaytime {
                 ""
         );
 
-        player.playSound(player.getLocation(), XSound.ENTITY_EXPERIENCE_ORB_PICKUP.parseSound(), 1, 1);
         playtimeMessage.forEach(line -> player.sendMessage(CC.chat(line)));
+        player.playSound(player.getLocation(), XSound.ENTITY_EXPERIENCE_ORB_PICKUP.parseSound(), 1f, 1f);
     }
 }

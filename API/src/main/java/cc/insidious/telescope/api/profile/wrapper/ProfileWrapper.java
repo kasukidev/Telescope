@@ -23,6 +23,9 @@ public class ProfileWrapper {
     public long getPlaytime(){
         return this.profile.getPlaytime();
     }
+    public long getLastSeen(){
+        return this.profile.getLastSeen();
+    }
 
     public boolean hasChanged(){
         return this.changed;
@@ -31,6 +34,12 @@ public class ProfileWrapper {
     public ProfileWrapper setPlaytime(long playtime){
         ProfileOuterClass.Profile.Builder builder = this.profile.toBuilder();
         builder.setPlaytime(playtime);
+        return new ProfileWrapper(builder.build());
+    }
+
+    public ProfileWrapper setLastSeen(long time){
+        ProfileOuterClass.Profile.Builder builder = this.profile.toBuilder();
+        builder.setLastSeen(time);
         return new ProfileWrapper(builder.build());
     }
 
