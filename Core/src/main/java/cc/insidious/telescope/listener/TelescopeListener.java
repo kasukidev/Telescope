@@ -44,7 +44,7 @@ public class TelescopeListener implements Listener {
     public void onPlayerQuit(PlayerQuitEvent event){
         Player player = event.getPlayer();
         long initialJoin = instance.getActivePlayers().get(player.getUniqueId());
-        long totalStay = (System.currentTimeMillis() - initialJoin) / 1000;
+        long total = (System.currentTimeMillis() - initialJoin) / 1000;
 
         if(this.profileHandler == null){
             return;
@@ -55,13 +55,12 @@ public class TelescopeListener implements Listener {
             return;
         }
 
-        ProfileWrapper profileWrapper = profileWrapperOpt.get();
-        profileWrapper = profileWrapper
-                .setPlaytime(profileWrapper.getPlaytime() + totalStay)
-                .setChanged(true)
-                .setLastSeen(System.currentTimeMillis());
-        this.profileHandler.addToCache(profileWrapper);
-
+        ProfileWrapper wrapper = profileWrapperOpt.get();
+        wrapper = wrapper
+                .setPlaytime(wrapper.getPlaytime() + total)
+                .setLastSeen(System.currentTimeMillis())
+                .setChanged(true);
+        this.profileHandler.addToCache(wrapper);
         instance.getActivePlayers().remove(player.getUniqueId());
     }
 }
