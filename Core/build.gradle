@@ -108,7 +108,7 @@ dependencies {
     annotationProcessor('org.projectlombok:lombok:1.18.36')
     compileOnly('org.projectlombok:lombok:1.18.36')
     compileOnly("org.spigotmc:spigot-api:1.21.4-R0.1-SNAPSHOT")
-
+    compileOnly fileTree(dir: '/libs', include: '*.jar')
     implementation('cc.insidious.fethmusmioma:FethmusMioma:1.0-SNAPSHOT')
     implementation('cc.insidious.config:spigot:1.0-SNAPSHOT')
     implementation('cc.insidious.menu:MenuAPI:1.0-SNAPSHOT')
